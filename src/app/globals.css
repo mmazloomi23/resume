@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 245 240;
+  --surface: 255 255 255;
+  --surface-alt: 236 234 226;
+  --ink: 17 20 26;
+  --muted: 82 88 102;
+  --border: 220 216 206;
+  --accent: 194 65 12;
+  --accent-hover: 154 52 18;
+  --obsidian: 13 17 23;
+  --obsidian-ink: 244 243 238;
+}
+
+.dark {
+  --bg: 11 14 20;
+  --surface: 18 23 34;
+  --surface-alt: 24 31 44;
+  --ink: 242 243 245;
+  --muted: 155 163 180;
+  --border: 36 45 62;
+  --accent: 249 115 22;
+  --accent-hover: 234 88 12;
+  --obsidian: 7 9 13;
+  --obsidian-ink: 242 243 245;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: clip;
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-fa), var(--font-sans), system-ui, sans-serif;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] h3,
+html[lang="fa"] h4 {
+  font-family: var(--font-fa), var(--font-display), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--border) / 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.5) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.reveal-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+}
